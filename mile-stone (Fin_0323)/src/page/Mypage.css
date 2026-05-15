@@ -1,0 +1,301 @@
+/* Mypage.css */
+
+/* --- 전체 컨테이너 및 프로필 --- */
+.mypage-container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  background-color: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+  font-family: 'Pretendard', sans-serif;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  background-color: #f3f4f6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: #4b5563;
+}
+
+.profile-info {
+  margin-left: 1.25rem;
+}
+
+.profile-info h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 4px 0;
+}
+
+.profile-info p {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* --- 뉴스 스펙트럼 --- */
+.spectrum {
+  margin-bottom: 2.5rem;
+}
+
+.spectrum h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 1rem;
+}
+
+.spectrum-wrapper {
+  position: relative;
+  padding-bottom: 20px;
+  margin-bottom: 1rem;
+}
+
+.spectrum-bar {
+  display: flex;
+  width: 100%;
+  height: 14px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background-color: #e5e7eb;
+}
+
+.spectrum-indicator {
+  position: absolute;
+  top: -7px;
+  width: 16px;
+  height: 16px;
+  background-color: #111827;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  transform: translateX(-50%);
+}
+
+.spectrum-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* --- [스타일 유지] 🗓️ 달력형 히트맵 (동그라미 형태) --- */
+.calendar-heatmap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(8px, 2vw, 18px), 1fr));
+  grid-auto-rows: minmax(14px, auto);
+  gap: clamp(2px, 0.4vw, 3px);
+  justify-items: center;
+  align-items: center;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.calendar-cell {
+  aspect-ratio: 1 / 1;
+  width: 80%;
+  /* 원본 크기 비율 */
+  border-radius: 40%;
+  /* 원본 둥글기 (동그라미에 가까운) */
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  opacity: 0.9;
+  max-width: 22px;
+  min-width: 2px;
+}
+
+.calendar-cell:hover {
+  transform: scale(1.25);
+  opacity: 1;
+}
+
+/* --- 다른 관점의 기사 --- */
+.news-section {
+  margin-top: 3rem;
+}
+
+.news-section h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1.5rem;
+}
+
+/* [추가] 필터 버튼 컨테이너 */
+.filter-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  /* 버튼과 카드 리스트 사이 간격 */
+  flex-wrap: wrap;
+  /* 화면이 좁을 때 줄바꿈 허용 */
+}
+
+/* [추가] 버튼 기본 스타일 */
+.filter-buttons button {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  /* 둥근 캡슐 모양 */
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* [추가] 활성화된 버튼 (파란색) */
+.filter-buttons button.active {
+  background-color: #2563eb;
+  /* Primary Blue */
+  color: white;
+  border-color: #2563eb;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+/* [추가] 비활성화된 버튼 (회색) */
+.filter-buttons button.inactive {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border-color: #e5e7eb;
+}
+
+.filter-buttons button.inactive:hover {
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+.perspective-card-list {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.perspective-card {
+  flex: 1;
+  min-width: 280px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-left-width: 5px;
+  border-left-style: solid;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.perspective-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.perspective-card.progressive {
+  border-left-color: #3b82f6;
+}
+
+.perspective-card.neutral {
+  border-left-color: #22c55e;
+}
+
+.perspective-card.conservative {
+  border-left-color: #ef4444;
+}
+
+.perspective-press {
+  display: block;
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.perspective-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.perspective-content {
+  font-size: 0.95rem;
+  color: #4b5563;
+  line-height: 1.6;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --- 하단 버튼 섹션 --- */
+.mypage-divider {
+  margin: 3rem 0 2rem 0;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+.mypage-footer-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.mypage-return-button {
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  border: none;
+  font-size: 1rem;
+  text-align: center;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mypage-return-button.link-button {
+  text-decoration: none;
+  background-color: #6b7280;
+  color: white;
+}
+
+.mypage-return-button.link-button:hover {
+  background-color: #4b5563;
+}
+
+.mypage-return-button.logout-button {
+  background-color: #ef4444;
+  color: white;
+}
+
+.mypage-return-button.logout-button:hover {
+  background-color: #dc2626;
+}

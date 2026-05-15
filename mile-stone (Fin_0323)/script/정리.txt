@@ -1,0 +1,171 @@
+# hybrid_search.py — 메인코드
+역할 
+1. 확장 키워드 생성
+Qwen 모델 → 관련 키워드 3~5개 생성
+JSON strict parsing
+
+2. Semantic Search
+임베딩 → dense_vector KNN 검색
+BGE-M3 기반
+
+3. MLT(keyword) Search
+ES More-Like-This 기반
+텍스트 유사도 검색
+
+4. 가중치 기반 하이브리드
+semantic 0.6
+keyword 0.4
+두 점수 합산 후 문서 rank 산출
+
+5. 확장 키워드 기반 반복 검색
+각 키워드로 하이브리드 검색 수행
+모든 결과 점수를 누적
+final top10 문서 도출
+
+6. Stance 분류
+상위 5개 문서 → few-shot Qwen 스탠스 분류 수행
+진보 / 중립 / 보수 자동 부여
+===================================================================== 
+
+# hybridupgrade.py — 메인코드 실험용 
+역할
+검색어 확장(프롬프트 엔지니어링 적용)
+Qwen/Gemma 모델 기반으로 확장 키워드 3~5개 생성
+JSON strict parsing으로 파싱 오류 방지
+정치·사회·경제 문맥 중심 확장
+두 종류의 검색을 수행
+BM25 (lexical search)
+제목·본문 기반 키워드 검색
+Semantic Search (BGE-M3 KNN)
+임베딩 벡터 기반 의미 유사 검색
+확장 키워드 기반 반복 하이브리드 검색
+
+*생성된 확장키워드 각각으로
+BM25 검색
+Semantic 검색
+결과를 모두 합산하여 하나의 풀로 통합
+score 기반 정렬
+최종 문서 Top N 선택
+최소 3개, 최대 5개 문서만 최종 선택
+* Stance 분류(2단계 방식) * 
+1단계: 정치 기사 판별 ("정치/비정치")
+2단계:
+정치 → 진보 / 보수 / 중립
+비정치 → 중도 / 찬성 / 반대
+출력은 stance 단어만 (이유 금지)
+
+[최종 출력 구조]
+기사 제목
+URL
+score
+stance
+기사 전체 원문
+===============================================
+차이점 
+1. 하이브리드: title / content / url / hybrid score / stance 
+      MLT 사용 o / CA_CERT_PATH 기반 인증 / 
+2. 하이브리드업그레이드: title / content / score / stance
+      MLT 사용 x / verify_certs=False 단순 연결 / 테스트용 
+================================================ 
+
+
+
+#create_es_index.py — ES 인덱스 생성 스크립트
+역할
+1. Elasticsearch에서 사용할 news_articles 인덱스를 처음 생성하는 파일
+2. 매핑(필드 타입)과 설정을 정의
+3. 인덱스 존재하면 삭제 후 재생성할 수 있음
+
+#mapping.py — ES 매핑 정보 정의 파일
+역할 
+1.인덱스를 만들 때 필요한 매핑 및 설정을 객체 형태로 제공
+2. 따로 불러와서 재사용 가능
+
+#embed_bge_m3.py - BGE-M3 임베딩 생성
+역할 
+1. CSV 파일 안 뉴스 기사 content/title을 읽어 SentenceTransformer(BAAI/bge-m3)로 임베딩 생성
+2. 모든 기사에 대해 임베딩을 numpy로 저장
+
+#index_to_elasticsearch.py - ES 인덱스에 문서 삽입
+역할
+1. CSV + 임베딩 numpy 파일을 읽어서 문서 하나씩 Elasticsearch에 넣는 작업 수행
+
+#ingest_es_documents.py - 자동화 
+역할
+1. 인덱스 생성 + 임베딩 로드 + 색인 작업을 한 번에 수행하는 자동화 파일
+
+#view_embeddings.py - 임베딩/기사 데이터 확인용
+역할
+1. 생성된 embedding.npy가 제대로 되었는지 확인
+2. 기사 제목/내용과 매칭되는지 검증
+3. 디버깅용 파일
+
+#stance_classifier.py — 정치 성향 분류(Few-shot LLM)
+역할 
+1. 정치 뉴스 기사에 대해 진보 / 중립 / 보수 중 하나로 분류
+2. Few-shot 예시 포함한 프롬프트
+3. 모델: Qwen2.5-1.5B-Instruct 
+4. 정확도 잘 모르겠음 ㅜ 퓨샷프롬프트 잘 써야 함 
+
+#political_classifier.py — 정치 기사 판별 (규칙 기반)
+역할
+1. 기사 텍스트가 정치 관련인지 비정치인지 빠르게 판별
+2. 키워드 매칭 방식 (LLM 없이 빠른 분류)
+3. 강한 정치 단어(대통령, 의원, 민주당 등) 1개 이상 → 정치
+4. 약한 정치 단어(정책, 정부 등) 2개 이상 → 정치
+5. hybridupgrade.py에서 1단계 정치/비정치 분류에 사용
+
+#qwen_query_expand.py - 키워드 확장 전용 파일
+역할
+1. 검색어 입력 시 관련 확장 키워드 3~5개 생성
+2. Qwen 모델 기반
+3. JSON 배열 형태로 출력하도록 강제
+
+#search_mlt.py — Elasticsearch MLT 검색 테스트용
+역할 
+1. ES의 more_like_this 검색 테스트
+2. 입력 텍스트와 비슷한 문서를 찾는지 확인
+3. keyword 기반 검색 검증용 
+
+#ex.py — Elasticsearch 연결 테스트용
+역할
+1. Elasticsearch Cloud 연결 확인 (ping 테스트)
+2. 인증서 및 cloud_id 설정 검증
+3. 디버깅/테스트용 간단한 스크립트
+
+#69048A5E1DEF9D9E7551A374BF3D7F3B64EFEB17.crt / http_ca.crt
+역할
+1. Elasticsearch 연결 시 사용되는 CA 인증서 파일
+2. SSL/TLS 보안 연결을 위한 인증서
+3. hybrid_search.py 등에서 CA_CERT_PATH로 참조
+
+=======================================================
+
+[로직] 
+CSV 기사 데이터
+      ↓
+BGE-M3 임베딩 생성(embed_bge_m3.py)
+      ↓
+ES 인덱스 생성(create_es_index.py / mapping.py)
+      ↓
+ES에 문서 + 임베딩 삽입(index_to_elasticsearch.py)
+
+
+
+
+
+검색어 입력
+      ↓
+Qwen 확장 키워드 생성(qwen_query_expand.py)
+      ↓
+각 키워드로 하이브리드 검색(hybrid_search.py / hybridupgrade.py)
+      ↓
+Semantic + Keyword 점수 결합
+      ↓
+상위 문서 선정
+      ↓
+정치 판별(political_classifier.py) → 정치/비정치
+      ↓
+5개 문서 stance 분류(stance_classifier.py) → 진보/중립/보수
+      ↓
+최종 검색 결과 반환

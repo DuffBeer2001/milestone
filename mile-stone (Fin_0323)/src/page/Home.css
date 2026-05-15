@@ -1,0 +1,1019 @@
+/* src/page/Home.css */
+
+/* -------------------- 1. 전체 레이아웃 -------------------- */
+.home-container {
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f9fafb;
+}
+
+.panel-group {
+  height: 100%;
+}
+
+.panel-content-wrapper {
+  padding: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.panel-scrollable {
+  overflow-y: auto;
+  height: 100%;
+}
+
+.panel-resize-handle {
+  width: 0.5rem;
+  background-color: #e5e7eb;
+  cursor: col-resize;
+  transition: background-color 0.2s;
+}
+
+.panel-resize-handle:hover {
+  background-color: #93c5fd;
+}
+
+/* -------------------- 2. 상단 버튼 -------------------- */
+.login-button-absolute {
+  position: absolute;
+  top: 1.5rem;
+  left: 2rem;
+  z-index: 10;
+}
+
+.login-button,
+.mypage-button {
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.login-button {
+  border: 1px solid #d1d5db;
+  color: #374151;
+  background-color: #fff;
+}
+
+.login-button:hover {
+  background-color: #f9fafb;
+}
+
+.mypage-button {
+  border: 1px solid #2563eb;
+  color: #1d4ed8;
+  background-color: #eff6ff;
+}
+
+.mypage-button:hover {
+  background-color: #dbeafe;
+}
+
+/* -------------------- 3. 플로팅 버튼 -------------------- */
+.floating-button {
+  position: fixed;
+  bottom: 2rem;
+  z-index: 20;
+  width: 3.5rem;
+  height: 3.5rem;
+  background-color: #2563eb;
+  color: white;
+  border-radius: 50%;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.floating-button:hover {
+  background-color: #1d4ed8;
+  transform: scale(1.05);
+}
+
+.history-button {
+  left: 2rem;
+}
+
+.chat-button {
+  right: 2rem;
+}
+
+/* -------------------- 4. 사이드바 기본 -------------------- */
+.sidebar-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* -------------------- 공통 헤더 -------------------- */
+.sidebar-header-minimal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+  height: 56px;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* -------------------- 왼쪽 히스토리 헤더 -------------------- */
+.sidebar-header-minimal.history-header {
+  padding: 0 0.75rem;
+}
+
+.history-header .mypage-button {
+  margin-left: 0.25rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #2563eb;
+  border-radius: 0.375rem;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.history-header .mypage-button:hover {
+  background-color: #dbeafe;
+}
+
+.history-header .sidebar-close-button {
+  margin-right: 0.25rem;
+  padding: 0.4rem 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.history-header .sidebar-close-button:hover {
+  background-color: #f3f4f6;
+}
+
+/* -------------------- 오른쪽 채팅 헤더 -------------------- */
+.sidebar-header-minimal.chat-header {
+  padding: 0 1rem;
+  background-color: #fff;
+}
+
+.chat-header .sidebar-close-button {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.chat-header .sidebar-close-button:hover {
+  background-color: #f3f4f6;
+}
+
+.chat-header .sidebar-title-minimal {
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: #1f2937;
+  margin-left: 0.5rem;
+}
+
+/* -------------------- 공통 보정 -------------------- */
+.sidebar-close-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.close-label {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* -------------------- 7. 콘텐츠 / 푸터 -------------------- */
+.sidebar-content-scrollable {
+  flex-grow: 1;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+/* -------------------- 8. 히스토리 사이드바 -------------------- */
+.history-item {
+  border: 1px solid #e5e7eb;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+  transition: background-color 0.2s;
+}
+
+.history-item:hover {
+  background-color: #f9fafb;
+}
+
+.history-item-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-item-time {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* -------------------- 9. 채팅 사이드바 -------------------- */
+.chat-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.chat-bubble-wrapper-user,
+.chat-bubble-wrapper-bot {
+  display: flex;
+  margin-bottom: 1rem;
+  padding: 0 1rem;
+}
+
+/* ✅ 유저는 오른쪽 */
+.chat-bubble-wrapper-user {
+  justify-content: flex-end;
+}
+
+/* ✅ 봇은 왼쪽 */
+.chat-bubble-wrapper-bot {
+  justify-content: flex-start;
+}
+
+.chat-bubble {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  max-width: 80%;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.chat-bubble-bot {
+  background-color: #f3f4f6;
+  color: #1f2937;
+  border-top-right-radius: 0.2rem;
+}
+
+.chat-bubble-user {
+  background-color: #3b82f6;
+  color: white;
+  border-top-left-radius: 0.2rem;
+}
+
+/* 채팅 메시지 내 마크다운 스타일 */
+.chat-bubble h1,
+.chat-bubble h2,
+.chat-bubble h3 {
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.chat-bubble h1 {
+  font-size: 1.25rem;
+}
+
+.chat-bubble h2 {
+  font-size: 1.125rem;
+}
+
+.chat-bubble h3 {
+  font-size: 1rem;
+}
+
+.chat-bubble p {
+  margin-bottom: 0.75rem;
+}
+
+.chat-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.chat-bubble ul,
+.chat-bubble ol {
+  margin-left: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.chat-bubble li {
+  margin-bottom: 0.25rem;
+}
+
+.chat-bubble strong {
+  font-weight: 600;
+}
+
+.chat-bubble em {
+  font-style: italic;
+}
+
+.chat-bubble code {
+  background-color: rgba(0, 0, 0, 0.1);
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.875rem;
+}
+
+.chat-bubble-user code {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.chat-bubble pre {
+  background-color: rgba(0, 0, 0, 0.1);
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  overflow-x: auto;
+  margin-bottom: 0.75rem;
+}
+
+.chat-bubble-user pre {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.chat-bubble pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+.chat-bubble blockquote {
+  border-left: 3px solid rgba(255, 255, 255, 0.5);
+  padding-left: 0.75rem;
+  margin-left: 0;
+  margin-bottom: 0.75rem;
+  font-style: italic;
+}
+
+.chat-bubble-user blockquote {
+  border-left-color: rgba(0, 0, 0, 0.2);
+}
+
+.chat-bubble a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.chat-bubble a:hover {
+  opacity: 0.8;
+}
+
+.chat-input {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px #bfdbfe;
+}
+
+/* -------------------- 10. 입력창 뷰 -------------------- */
+
+/* --- 랭킹 컨테이너 스타일 --- */
+.ranking-container {
+  width: 100%;
+  height: 100%;
+  max-height: 210px;
+  margin: 2rem auto 0 auto;
+  overflow: auto;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.ranking-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.ranking-subtitle {
+  display: none;
+}
+
+.ranking-title:hover+.ranking-subtitle {
+  color: white;
+  display: block;
+  font-size: 1rem;
+  background-color: gray;
+  border-radius: 5px;
+  padding: 1rem;
+}
+
+.ranking-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ranking-list li {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 0.25rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.ranking-list li:last-child {
+  border-bottom: none;
+}
+
+.ranking-number {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0040E5;
+  min-width: 2rem;
+  text-align: center;
+}
+
+.ranking-keyword {
+  font-size: 1rem;
+  color: #1f2937;
+  margin-left: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 로딩 및 에러 메시지 스타일 */
+.ranking-message {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.95rem;
+  padding: 1rem 0;
+}
+
+.ranking-error {
+  color: #ef4444;
+}
+
+.input-url-logo {
+  margin-top: 20%;
+  display: flex;
+  text-align: center;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-spinner {
+  width: 1.25em;
+  height: 1.25em;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+
+#logo {
+  display: block;
+  margin: 0 auto;
+  width: 30%;
+  height: 40%;
+}
+
+.input-view-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.input-view-form {
+  width: 100%;
+  max-width: 64rem;
+  padding: 0 1rem;
+}
+
+.input-view-h1 {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 2rem;
+}
+
+.input-view-flex-container {
+  display: flex;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-radius: 0.375rem;
+}
+
+.input-view-input {
+  flex-grow: 1;
+  padding: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem 0 0 0.375rem;
+  font-size: 1.125rem;
+}
+
+.input-view-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px #bfdbfe;
+}
+
+.input-view-submit {
+  padding: 1rem 1.5rem;
+  background-color: #2563eb;
+  color: white;
+  font-weight: 600;
+  border-radius: 0 0.375rem 0.375rem 0;
+  cursor: pointer;
+  border: none;
+}
+
+.input-view-submit:hover {
+  background-color: #1d4ed8;
+}
+
+/* -------------------- 11. 결과 뷰 (분석 카드/요약 UI 강화) -------------------- */
+.result-view-main {
+  padding: 6rem 1rem;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.result-logo-container {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.result-logo {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.result-content-box {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* 사이드 패널 열려 있을 때만 박스 카드 느낌 */
+.result-content-box-open {
+  background-color: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* 기사 타이틀/메타 */
+.news-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.news-meta {
+  color: #2563eb;
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+
+/* 스탠스 바 + 레이블/설명 */
+.bar-graph {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 0.75rem;
+  background-color: #e5e7eb;
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+
+.bar {
+  height: 100%;
+}
+
+.bar-blue {
+  background-color: #3b82f6;
+}
+
+.bar-green {
+  background-color: #10b981;
+}
+
+.bar-red {
+  background-color: #ef4444;
+}
+
+.stance-label {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #f9fafb;
+  background: rgba(15, 23, 42, 0.55);
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+}
+
+/* "톤: 중립" 같은 한 줄 */
+.stance-meta {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+/* LLM이 설명해준 base_stance_reason */
+.stance-reason {
+  margin-bottom: 1.25rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.88rem;
+  color: #374151;
+  background: #ffffff;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+}
+
+/* -------------------- 분석 카드 (geminiSummary) -------------------- */
+.news-summary-text {
+  position: relative;
+  margin-bottom: 2rem;
+  padding: 1.9rem 1.25rem 1.35rem;
+  background-color: #ffffff;
+  border-radius: 1rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
+  color: #374151;
+  line-height: 1.7;
+}
+
+/* 상단 라벨: "분석 카드" 느낌 */
+.news-summary-text::before {
+  position: absolute;
+  top: 0.9rem;
+  left: 1.05rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+/* 실제 텍스트는 라벨 아래에서 시작하도록 패딩 조정 */
+.news-summary-text>*:first-child {
+  margin-top: 1.1rem;
+}
+
+/* 첫 줄(대개 '톤: 분석적')을 태그 + 설명처럼 */
+.news-summary-text p:first-of-type {
+  font-size: 0.83rem;
+  color: #6b7280;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+/* 첫 문단 맨 앞 strong(한 줄 요약:)은 화면에서 숨기고 */
+.news-summary-text p:first-of-type strong:first-child {
+  font-size: 0;
+  /* 텍스트 안 보이게 */
+  padding: 0;
+  background: none;
+}
+
+/* 대신 콜론 없는 라벨을 새로 그려줌 */
+.news-summary-text p:first-of-type strong:first-child::before {
+  content: "한 줄 요약";
+  /* 👈 콜론 없이 라벨만 */
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.7rem;
+  border-radius: 9999px;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+}
+
+
+
+
+/* 섹션 제목(주요 사실 / 추가 정보 / 향후 전망 등)을 칩 느낌 */
+.news-summary-text h1,
+.news-summary-text h2,
+.news-summary-text h3 {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.6rem;
+  border-radius: 9999px;
+  background-color: #f3f4ff;
+  color: #4f46e5;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+/* 섹션 사이에 얇은 구분선 느낌 */
+.news-summary-text h1,
+.news-summary-text h2,
+.news-summary-text h3 {
+  position: relative;
+}
+
+.news-summary-text h1::before,
+.news-summary-text h2::before,
+.news-summary-text h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.5rem;
+  border-top: 1px dashed #e5e7eb;
+}
+
+/* 일반 문단/리스트 */
+.news-summary-text p {
+  margin-top: 25px;
+  margin-bottom: 0.65rem;
+  font-size: 0.9rem;
+}
+
+.news-summary-text ul,
+.news-summary-text ol {
+  margin-left: 1.1rem;
+  margin-bottom: 0.8rem;
+}
+
+.news-summary-text li {
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.news-summary-text strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.news-summary-text em {
+  font-style: italic;
+}
+
+.news-summary-text code {
+  background-color: #f3f4f6;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem;
+}
+
+/* 코드블록, 인용도 카드 안에 살짝만 */
+.news-summary-text pre {
+  background-color: #f3f4f6;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin-bottom: 0.8rem;
+}
+
+.news-summary-text pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+.news-summary-text blockquote {
+  border-left: 4px solid #3b82f6;
+  padding-left: 0.8rem;
+  margin-left: 0;
+  margin-bottom: 0.8rem;
+  color: #6b7280;
+  font-style: italic;
+}
+
+.news-summary-text a {
+  color: #3b82f6;
+  text-decoration: underline;
+}
+
+.news-summary-text a:hover {
+  color: #2563eb;
+}
+
+/* -------------------- 다른 관점 카드 -------------------- */
+.other-views-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  color: #111827;
+}
+
+.other-views-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.view-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.view-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 12px 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .06);
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  min-height: 130px;
+}
+
+.view-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .10);
+  border-color: #d1d5db;
+}
+
+.view-card-blue {
+  border-left: 4px solid #3b82f6;
+}
+
+.view-card-green {
+  border-left: 4px solid #10b981;
+}
+
+.view-card-red {
+  border-left: 4px solid #ef4444;
+}
+
+.view-card-domain {
+  font-size: .78rem;
+  color: #6b7280;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.view-card-title {
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #111827;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.view-card-excerpt {
+  margin-top: 6px;
+  font-size: .86rem;
+  line-height: 1.55;
+  color: #374151;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* empty 카드 */
+.view-card.empty {
+  background: #f9fafb;
+  color: #9ca3af;
+  border-style: dashed;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .9rem;
+}
+
+.divider-line {
+  margin: 2rem 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* 긴 원문 전체 요약용 (있다면) */
+.full-summary-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.prose-styles p {
+  color: #374151;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+/* -------------------- 12. 헤더 높이 및 정렬 보정 -------------------- */
+.history-header,
+.chat-header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.chat-header .sidebar-close-button {
+  margin-left: 0.25rem;
+}
+
+.chat-header .sidebar-title-minimal {
+  margin-right: 0.5rem;
+}
+
+/* -------------------- 13. 헤더 및 원문 링크 스타일 (수정됨) -------------------- */
+
+/* 메타 정보와 버튼을 가로로 배치 */
+.news-meta-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* 기존 news-meta의 마진 제거 (wrapper가 간격 조절함) */
+.news-meta {
+  color: #2563eb;
+  font-size: 0.875rem;
+  margin-bottom: 0 !important;
+}
+
+.header-link-button {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #6b7280;
+  text-decoration: none;
+  background-color: transparent;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+
+.header-link-button:hover {
+  color: #2563eb;
+  border-color: #2563eb;
+  background-color: #eff6ff;
+}
+
+.header-link-button svg {
+  margin-top: -1px;
+}
